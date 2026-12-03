@@ -1,3 +1,8 @@
 .idea/
 out/
 *.iml
+# Maven build output
+target/
+
+# Database credentials
+db.properties
