@@ -1,0 +1,105 @@
+
+package com.example.vehicle_management.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "vehicles")
+public class Vehicle {
+    public String getFuelType() {
+        return fuelType;
+    }
+
+    public String getRegistrationNumber() {
+        return registrationNumber;
+    }
+
+    public void setRegistrationNumber(String registrationNumber) {
+        this.registrationNumber = registrationNumber;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public Integer getManufacturingYear() {
+        return manufacturingYear;
+    }
+
+    public void setManufacturingYear(Integer manufacturingYear) {
+        this.manufacturingYear = manufacturingYear;
+    }
+
+    public String getVehicleType() {
+        return vehicleType;
+    }
+
+    public void setVehicleType(String vehicleType) {
+        this.vehicleType = vehicleType;
+    }
+
+    public void setFuelType(String fuelType) {
+        this.fuelType = fuelType;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "vehicle_id")
+    private Integer vehicleId;
+
+    @Column(nullable = false)
+    private String brand;
+
+    @Column(nullable = false)
+    private String model;
+
+    @Column(name = "vehicle_type")
+    private String vehicleType;
+
+    @Column(name = "fuel_type")
+    private String fuelType;
+
+    @Column(name = "manufacturing_year")
+    private Integer manufacturingYear;
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal price;
+
+    @Column(name = "registration_number", unique = true, length = 20)
+    private String registrationNumber;
+
+    // Default constructor
+    public Vehicle() {
+    }
+
+    public Integer getVehicleId() {
+        return vehicleId;
+    }
+
+    public void setVehicleId(Integer vehicleId) {
+        this.vehicleId = vehicleId;
+    }
+
+    // Getters and Setters
+}
