@@ -26,4 +26,3 @@ public class vehicleService {
         return vehicleRepository.save(vehicle);
     }
 }
-
