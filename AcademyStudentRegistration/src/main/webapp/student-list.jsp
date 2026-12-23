@@ -1,6 +1,5 @@
 
-<%@ page import="java.util.List" %>
-<%@ page import="com.academy.model.Student" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
@@ -15,8 +14,17 @@
 
 <br><br>
 
-<table border="1" cellpadding="10">
+<form action="${pageContext.request.contextPath}/students" method="GET">
+    <input type="text"
+           name="keyword"
+           placeholder="Search by name or course"
+           value="${param.keyword}">
+    <button type="submit">Search</button>
+</form>
 
+<br>
+
+<table border="1" cellpadding="10">
     <tr>
         <th>ID</th>
         <th>Name</th>
@@ -25,26 +33,22 @@
         <th>Course</th>
     </tr>
 
-    <%
-        List<Student> students =
-                (List<Student>) request.getAttribute("students");
+    <c:forEach var="s" items="${students}">
+        <tr>
+            <td><c:out value="${s.studentId}"/></td>
+            <td><c:out value="${s.fullName}"/></td>
+            <td><c:out value="${s.email}"/></td>
+            <td><c:out value="${s.age}"/></td>
+            <td><c:out value="${s.course}"/></td>
+        </tr>
+    </c:forEach>
 
-        if (students != null) {
-            for (Student s : students) {
-    %>
-
-    <tr>
-        <td><%= s.getStudentId() %></td>
-        <td><%= s.getFullName() %></td>
-        <td><%= s.getEmail() %></td>
-        <td><%= s.getAge() %></td>
-        <td><%= s.getCourse() %></td>
-    </tr>
-
-    <%
-            }
-        }
-    %>
+    <c:if test="${empty students}">
+        <tr>
+            <td colspan="5">No students found.</td>
+        </tr>
+    </c:if>
 </table>
+
 </body>
 </html>

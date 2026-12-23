@@ -23,7 +23,15 @@ public class StudentListServlet extends HttpServlet {
         try {
             StudentDAO dao = new StudentDAO();
 
-            List<Student> students = dao.getAllStudents();
+            String keyword = request.getParameter("keyword");
+
+            List<Student> students;
+
+            if (keyword == null || keyword.trim().isEmpty()) {
+                students = dao.getAllStudents();
+            } else {
+                students = dao.searchStudents(keyword.trim());
+            }
             System.out.println("Total students fetched: " + students.size());
 
             request.setAttribute("students", students);
