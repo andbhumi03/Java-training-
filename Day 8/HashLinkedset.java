@@ -25,7 +25,6 @@ public class HashLinkedset {
      *   assuming good hash distribution.
      */
     public class LinkedHashSetNotes {
-
         public static void main(String[] args) {
             definitionAndProperties();
             createAndAddElements();
@@ -340,5 +339,4 @@ public class HashLinkedset {
         }
     }
 
-}{
 }
